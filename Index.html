@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كل ماتود معرفته | بوابتك للمعلومات التقنية والمفيدة</title>
+  
+  <!-- استيراد خط Cairo العربي الاحترافي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+            },
+            slateDark: {
+              850: '#131c31',
+              900: '#0b1120',
+              950: '#060a14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* تخصيص شريط التمرير والتأثيرات السلسة */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slateDark-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- الشريط العلوي والتنقل (Header & Navigation) -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/85 dark:bg-slateDark-900/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        
+        <!-- الشعار واسم الموقع -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-brand-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform">
+            <!-- أيقونة تقنية SVG -->
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-lg md:text-xl font-extrabold tracking-tight bg-gradient-to-l from-brand-500 to-blue-600 dark:from-brand-400 dark:to-blue-400 bg-clip-text text-transparent">
+              كل ماتود معرفته
+            </span>
+            <span class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">
+              تقنية مبسطة ومعلومات تصنع الفارق
+            </span>
+          </div>
+        </button>
+
+        <!-- روابط التنقل الرئيسية (سطح المكتب) -->
+        <nav class="hidden md:flex items-center gap-2 bg-slate-100/80 dark:bg-slateDark-850 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-800">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-5 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm">
+            الرئيسية
+          </button>
+          <button onclick="navigateTo('news')" data-nav="news" class="nav-btn px-5 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2">
+            <span>أجدد الأخبار</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-400">جديد</span>
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-5 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">
+            من نحن
+          </button>
+        </nav>
+
+        <!-- أدوات البحث وتبديل المظهر والقائمة للهواتف -->
+        <div class="flex items-center gap-2">
+          <!-- شريط البحث السريع (سطح المكتب) -->
+          <div class="relative hidden lg:block w-64">
+            <input 
+              type="text" 
+              id="desktopSearchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="ابحث عن مقال أو خبر تقني..." 
+              class="w-full bg-slate-100 dark:bg-slateDark-850 border border-slate-200 dark:border-slate-700/80 rounded-xl py-2 pr-10 pl-4 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+
+          <!-- زر تبديل الوضع الليلي / النهاري -->
+          <button 
+            id="themeToggleBtn" 
+            onclick="toggleTheme()" 
+            aria-label="تبديل المظهر"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slateDark-850 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
+            title="تبديل الوضع الليلي / النهاري"
+          >
+            <!-- أيقونة الشمس (تظهر في الوضع الليلي) -->
+            <svg id="sunIcon" class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- أيقونة القمر (تظهر في الوضع النهاري) -->
+            <svg id="moonIcon" class="w-5 h-5 text-slate-700 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- زر القائمة للهواتف -->
+          <button 
+            onclick="toggleMobileMenu()" 
+            aria-label="فتح القائمة"
+            class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slateDark-850 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80"
+          >
+            <svg id="menuOpenIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الهواتف المنسدلة وشريط البحث -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-3 animate-fade-in">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="mobileSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="ابحث في المقالات والأخبار..." 
+            class="w-full bg-slate-100 dark:bg-slateDark-850 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="nav-btn py-2.5 px-3 rounded-xl text-sm font-bold text-center bg-brand-500 text-white">
+            الرئيسية
+          </button>
+          <button onclick="navigateTo('news'); toggleMobileMenu();" data-nav="news" class="nav-btn py-2.5 px-3 rounded-xl text-sm font-bold text-center bg-slate-100 dark:bg-slateDark-850 text-slate-700 dark:text-slate-200">
+            أجدد الأخبار
+          </button>
+          <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav="about" class="nav-btn py-2.5 px-3 rounded-xl text-sm font-bold text-center bg-slate-100 dark:bg-slateDark-850 text-slate-700 dark:text-slate-200">
+            من نحن
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط الأخبار العاجلة السريع -->
+  <div class="bg-slate-900 dark:bg-slateDark-950 text-slate-200 border-b border-slate-800 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 overflow-hidden">
+        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-brand-500/20 text-brand-400 font-bold border border-brand-500/30">
+          <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+          مباشر
+        </span>
+        <button onclick="navigateTo('news')" class="truncate hover:text-brand-400 transition-colors text-right">
+          تحديثات الذكاء الاصطناعي الجديدة ترفع كفاءة الهواتف الذكية وتوفر حتى 30% من استهلاك البطارية
+        </button>
+      </div>
+      <button onclick="navigateTo('news')" class="shrink-0 text-brand-400 hover:underline font-semibold hidden sm:inline">
+        كل الأخبار ←
+      </button>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي للتطبيق -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+
+    <!-- =========================================================
+         القسم الأول: الرئيسية (HOME VIEW)
+         ========================================================= -->
+    <section id="view-home" class="space-y-10 animate-fade-in">
+      
+      <!-- القسم الترحيبي (Hero Section) -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-slate-900 via-slateDark-850 to-brand-900 text-white p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-2xl">
+        <div class="absolute -left-20 -top-20 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute right-10 -bottom-24 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/15 border border-brand-400/30 text-brand-300 text-xs sm:text-sm font-semibold">
+              <span>مرجعك العربي للمعرفة الرقمية</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight">
+              مرحباً بك في <span class="text-brand-400">كل ماتود معرفته</span> حيث تتحول التقنية إلى معرفة سهلة ومفيدة
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+              نقدّم لك شروحات عملية، مراجعات صادقة لأحدث الهواتف والأدوات، وأدلة مبسطة تساعدك على فهم التكنولوجيا والاستفادة منها في حياتك اليومية وعملك.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#articles-section" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-brand-500/25">
+                تصفح أحدث المقالات
+              </a>
+              <button onclick="navigateTo('news')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm sm:text-base border border-white/15 transition-all">
+                أجدد الأخبار التقنية
+              </button>
+            </div>
+          </div>
+
+          <!-- بطاقة إحصائيات ومزايا سريعة -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-brand-400 font-black text-2xl sm:text-3xl">+250</div>
+              <div class="text-slate-300 text-xs sm:text-sm mt-1">مقال وشرح تقني مبسط</div>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-emerald-400 font-black text-2xl sm:text-3xl">100%</div>
+              <div class="text-slate-300 text-xs sm:text-sm mt-1">محتوى عربي موثوق ومحدّث</div>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-sky-400 font-black text-2xl sm:text-3xl">يومي</div>
+              <div class="text-slate-300 text-xs sm:text-sm mt-1">تغطية لأبرز أخبار التكنولوجيا</div>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-amber-400 font-black text-2xl sm:text-3xl">أدلة</div>
+              <div class="text-slate-300 text-xs sm:text-sm mt-1">مقارنات وترشيحات شراء ذكية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- مساحة إعلانية علوية مدمجة بأناقة (نموذج AdSense جاهز) -->
+      <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slateDark-850/70 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-bold">
+            مساحة إعلانية - AdSense
+          </span>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            بانر إعلاني متجاوب (728×90) — موضع مثالي عالي الظهور للزوار دون إزعاج تجربة القراءة.
+          </p>
+        </div>
+        <span class="text-xs text-brand-600 dark:text-brand-400 font-semibold shrink-0">موضع مفعّل للربح</span>
+      </div>
+
+      <!-- شريط التصنيفات التفاعلي -->
+      <div id="articles-section" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              أحدث المقالات والشروحات
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              اختر التصنيف الذي يهمك أو انقر على أي مقال لقراءته بالكامل
+            </p>
+          </div>
+
+          <!-- أزرار التصفية بالتصنيف -->
+          <div id="categoryFilters" class="flex flex-wrap gap-2">
+            <button onclick="filterCategory('الكل')" data-cat="الكل" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-slate-950 shadow-sm transition-all">
+              الكل
+            </button>
+            <button onclick="filterCategory('تقنية')" data-cat="تقنية" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+              تقنية
+            </button>
+            <button onclick="filterCategory('هواتف ذكية')" data-cat="هواتف ذكية" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+              هواتف ذكية
+            </button>
+            <button onclick="filterCategory('ذكاء اصطناعي')" data-cat="ذكاء اصطناعي" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+              ذكاء اصطناعي
+            </button>
+            <button onclick="filterCategory('شروحات ونصائح')" data-cat="شروحات ونصائح" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+              شروحات ونصائح
+            </button>
+          </div>
+        </div>
+
+        <!-- الشبكة الرئيسية: المقالات + الشريط الجانبي للربح والتوصيات -->
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- عمود المقالات (8 أعمدة) -->
+          <div class="lg:col-span-8 space-y-6">
+            <div id="articlesGrid" class="grid sm:grid-cols-2 gap-6">
+              <!-- يتم حقن بطاقات المقالات ديناميكياً عبر JavaScript -->
+            </div>
+
+            <!-- رسالة في حال عدم وجود نتائج بحث -->
+            <div id="noArticlesMsg" class="hidden rounded-2xl bg-white dark:bg-slateDark-850 p-10 text-center border border-slate-200 dark:border-slate-800">
+              <p class="text-lg font-bold text-slate-700 dark:text-slate-200">لم يتم العثور على مقالات مطابقة لبحثك</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">جرّب البحث بكلمات أخرى أو اختر تصنيف "الكل".</p>
+              <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-xl bg-brand-500 text-slate-950 font-bold text-sm">
+                عرض جميع المقالات
+              </button>
+            </div>
+          </div>
+
+          <!-- الشريط الجانبي: التسويق بالعمولة + إعلان جانبي + النشرة البريدية (4 أعمدة) -->
+          <aside class="lg:col-span-4 space-y-6">
+            
+            <!-- صندوق توصيات المنتجات التقنية (نموذج التسويق بالعمولة Affiliate) -->
+            <div class="rounded-3xl bg-white dark:bg-slateDark-850 p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  ترشيحات تقنية مختارة
+                </h3>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                  تسويق بالعمولة
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                أدوات وأجهزة اختبرناها وننصح بها لزيادة إنتاجيتك (روابط شراء تابعة تدعم استمرار الموقع).
+              </p>
+
+              <div class="space-y-3">
+                <!-- منتج 1 -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900/90 border border-slate-200/70 dark:border-slate-800 hover:border-brand-500/50 transition-all">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] font-bold text-brand-600 dark:text-brand-400">الأكثر مبيعاً</span>
+                      <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">شاحن GaN سريع بقدرة 100 واط</h4>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">يشحن الحاسوب المحمول والهاتف معاً بأمان وحجم مدمج.</p>
+                    </div>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">تقييم 4.9/5</span>
+                    <button onclick="showToast('تم فتح رابط العرض الخاص بالمنتج (نموذج رابط تسويق بالعمولة)')" class="px-3.5 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-xs transition-colors">
+                      تحقق من السعر ←
+                    </button>
+                  </div>
+                </div>
+
+                <!-- منتج 2 -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900/90 border border-slate-200/70 dark:border-slate-800 hover:border-brand-500/50 transition-all">
+                  <div>
+                    <span class="text-[11px] font-bold text-purple-600 dark:text-purple-400">أداة إنتاجية</span>
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">باقة استضافة سريعة للمواقع الناشئة</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">تتضمن اسم نطاق مجاني وشهادة SSL ودعم فني على مدار الساعة.</p>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">خصم 65% للقراء</span>
+                    <button onclick="showToast('تم تفعيل كود الخصم الحصري لزوار كل ماتود معرفته')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-500 hover:text-slate-950 text-white font-bold text-xs transition-colors">
+                      احصل على العرض ←
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- مساحة إعلانية جانبية (300x250) -->
+            <div class="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slateDark-850/70 p-6 text-center space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-bold">
+                مساحة إعلانية - AdSense (300×250)
+              </span>
+              <p class="text-sm font-bold text-slate-700 dark:text-slate-200 pt-1">
+                إعلان جانبي متجاوب
+              </p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                يحقق هذا المقاس أعلى معدلات النقر في المقالات التقنية والشروحات.
+              </p>
+            </div>
+
+            <!-- نموذج الاشتراك في النشرة البريدية -->
+            <div class="rounded-3xl bg-gradient-to-br from-brand-600 to-blue-700 text-white p-6 shadow-lg space-y-4">
+              <h3 class="text-lg font-extrabold">ملخص التقنية الأسبوعي</h3>
+              <p class="text-xs sm:text-sm text-brand-50 leading-relaxed">
+                اشترك مجاناً ليصلك أهم 5 مقالات وأخبار تقنية مباشرة إلى بريدك كل أسبوع دون أي رسائل مزعجة.
+              </p>
+              <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                <input 
+                  type="email" 
+                  id="newsletterEmail"
+                  required
+                  placeholder="أدخل بريدك الإلكتروني..." 
+                  class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-brand-100 text-sm focus:outline-none focus:ring-2 focus:ring-white"
+                />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-brand-50 font-extrabold text-sm transition-colors">
+                  اشترك الآن مجاناً
+                </button>
+              </form>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الثاني: أجدد الأخبار (LATEST NEWS VIEW)
+         ========================================================= -->
+    <section id="view-news" class="hidden space-y-8 animate-fade-in">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-extrabold mb-2">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+            تغطية متجددة لحظة بلحظة
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white">
+            أجدد الأخبار التقنية
+          </h1>
+          <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1">
+            خلاصة سريعة وموثوقة لأبرز التطورات في عالم التكنولوجيا، الهواتف، والذكاء الاصطناعي.
+          </p>
+        </div>
+
+        <!-- أزرار فرز الأخبار -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterNews('الكل')" data-news-cat="الكل" class="news-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-slate-950 transition-all">
+            جميع الأخبار
+          </button>
+          <button onclick="filterNews('ذكاء اصطناعي')" data-news-cat="ذكاء اصطناعي" class="news-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+            ذكاء اصطناعي
+          </button>
+          <button onclick="filterNews('هواتف وأجهزة')" data-news-cat="هواتف وأجهزة" class="news-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+            هواتف وأجهزة
+          </button>
+          <button onclick="filterNews('أمن رقمي')" data-news-cat="أمن رقمي" class="news-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+            أمن رقمي
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة بطاقات الأخبار -->
+      <div id="newsContainer" class="grid md:grid-cols-2 gap-6">
+        <!-- يتم تعبئتها عبر JavaScript -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الثالث: من نحن (ABOUT US VIEW)
+         ========================================================= -->
+    <section id="view-about" class="hidden space-y-10 animate-fade-in">
+      
+      <!-- بطاقة تعريفية رئيسية -->
+      <div class="rounded-3xl bg-white dark:bg-slateDark-850 p-6 sm:p-10 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 text-xs font-extrabold">
+            تعرّف على منصتنا
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white">
+            عن موقع «كل ماتود معرفته»
+          </h1>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+            انطلق موقع <strong>«كل ماتود معرفته»</strong> برؤية واضحة: إثراء المحتوى العربي بمقالات تقنية ومعلوماتية دقيقة ومبسطة بعيدًا عن التعقيد والحشو. نؤمن بأن المعرفة التقنية حق للجميع، سواء كنت مستخدمًا يبحث عن حل لمشكلة في هاتفه، أو رائد أعمال يريد استغلال أدوات الذكاء الاصطناعي لتطوير مشروعه.
+          </p>
+        </div>
+
+        <!-- قيم الموقع -->
+        <div class="grid sm:grid-cols-3 gap-5 pt-4">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center font-black">01</div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">المصداقية والتحقق</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              نراجع كل معلومة وخبر من مصادره الرسمية قبل النشر لضمان أعلى درجات الدقة للقارئ العربي.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center font-black">02</div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">التبسيط والوضوح</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              نشرح المفاهيم التقنية المتقدمة بأسلوب سلس مدعوم بالأمثلة والخطوات العملية القابلة للتطبيق.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center font-black">03</div>
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">الاستقلالية والشفافية</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              نوضح بكل شفافية الروابط الإعلانية أو روابط التسويق بالعمولة دون أن يؤثر ذلك على حيادية مراجعاتنا.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- فريق التحرير + نموذج تواصل معنا -->
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- فريق العمل -->
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slateDark-850 p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 space-y-5">
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">فريق التحرير</h2>
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/60 dark:border-slate-800">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-500 to-blue-600 text-white font-black flex items-center justify-center shrink-0">
+                أ م
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">أحمد المنصور</h4>
+                <p class="text-xs text-brand-600 dark:text-brand-400 font-semibold">رئيس التحرير ومختص مراجعات الهواتف</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/60 dark:border-slate-800">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 text-white font-black flex items-center justify-center shrink-0">
+                س ع
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">سارة العبدالله</h4>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">محررة الذكاء الاصطناعي والأدوات الرقمية</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200/60 dark:border-slate-800">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white font-black flex items-center justify-center shrink-0">
+                ك ح
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">كريم حسن</h4>
+                <p class="text-xs text-amber-600 dark:text-amber-400 font-semibold">مطور ويب وكاتب شروحات الأمن السيبراني</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- روابط السياسات المهمة للقبول في AdSense -->
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">صفحات السياسات والشفافية:</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openLegalModal('privacy')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slateDark-900 hover:bg-brand-500/15 text-xs font-bold text-slate-700 dark:text-slate-300 transition-colors">
+                سياسة الخصوصية
+              </button>
+              <button onclick="openLegalModal('terms')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slateDark-900 hover:bg-brand-500/15 text-xs font-bold text-slate-700 dark:text-slate-300 transition-colors">
+                شروط الاستخدام
+              </button>
+              <button onclick="openLegalModal('affiliate')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slateDark-900 hover:bg-brand-500/15 text-xs font-bold text-slate-700 dark:text-slate-300 transition-colors">
+                إخلاء مسؤولية الإعلانات
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- نموذج تواصل معنا -->
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slateDark-850 p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 space-y-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">تواصل معنا</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              لديك استفسار تقني، اقتراح لموضوع جديد، أو رغبة في الإعلان على الموقع؟ يسعدنا تواصلك.
+            </p>
+          </div>
+
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">الاسم الكامل</label>
+                <input type="text" required placeholder="أدخل اسمك" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">البريد الإلكتروني</label>
+                <input type="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">موضوع الرسالة</label>
+              <select class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option>اقتراح مقال أو شرح تقني</option>
+                <option>استفسار عام</option>
+                <option>طلب إعلان أو رعاية محتوى</option>
+                <option>الإبلاغ عن مشكلة تقنية</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">نص الرسالة</label>
+              <textarea rows="4" required placeholder="اكتب رسالتك هنا بالتفصيل..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slateDark-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-extrabold text-sm transition-colors shadow-md shadow-brand-500/20">
+              إرسال الرسالة
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الموقع (Footer) -->
+  <footer class="bg-white dark:bg-slateDark-950 border-t border-slate-200 dark:border-slate-800/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-4 gap-8 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-blue-600 flex items-center justify-center text-white font-black">
+              ك
+            </div>
+            <span class="text-lg font-extrabold text-slate-900 dark:text-white">كل ماتود معرفته</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
+            منصة عربية متخصصة في تبسيط التقنية، متابعة أجدد الأخبار الرقمية، وتقديم أدلة شراء ومراجعات موثوقة تساعدك على اتخاذ القرار الصحيح.
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white">أقسام الموقع</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <li><button onclick="navigateTo('home')" class="hover:text-brand-500 transition-colors">الرئيسية</button></li>
+            <li><button onclick="navigateTo('news')" class="hover:text-brand-500 transition-colors">أجدد الأخبار</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-brand-500 transition-colors">من نحن</button></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white">السياسات والخصوصية</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <li><button onclick="openLegalModal('privacy')" class="hover:text-brand-500 transition-colors">سياسة الخصوصية</button></li>
+            <li><button onclick="openLegalModal('terms')" class="hover:text-brand-500 transition-colors">شروط الاستخدام</button></li>
+            <li><button onclick="openLegalModal('affiliate')" class="hover:text-brand-500 transition-colors">سياسة الإعلانات والعمولة</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <p>© 2026 جميع الحقوق محفوظة لموقع <strong>كل ماتود معرفته</strong>.</p>
+        <p>مصمم لتقديم أفضل تجربة قراءة عربية وتوافق كامل مع محركات البحث والإعلانات.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       نافذة قراءة المقال / الخبر الكامل (Article Reader Modal)
+       ========================================================= -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in">
+    <div class="bg-white dark:bg-slateDark-850 w-full max-w-3xl max-h-[90vh] rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+      
+      <!-- رأس النافذة -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span id="modalCategory" class="px-3 py-1 rounded-full text-xs font-extrabold bg-brand-500/15 text-brand-600 dark:text-brand-400">
+            تصنيف
+          </span>
+          <span id="modalReadTime" class="text-xs text-slate-500 dark:text-slate-400">
+            4 دقائق قراءة
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyArticleLink()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slateDark-900 hover:bg-brand-500/15 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
+            نسخ الرابط
+          </button>
+          <button onclick="closeReaderModal()" aria-label="إغلاق" class="p-2 rounded-xl bg-slate-100 dark:bg-slateDark-900 text-slate-600 dark:text-slate-300 hover:bg-rose-500/15 hover:text-rose-500 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- محتوى المقال القابل للتمرير -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <h2 id="modalTitle" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">
+          عنوان المقال
+        </h2>
+        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <span id="modalAuthor">بواسطة فريق التحرير</span>
+          <span>•</span>
+          <span id="modalDate">تاريخ النشر</span>
+        </div>
+
+        <!-- مساحة إعلانية داخل المقال (In-Article Ad) -->
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slateDark-900/70 p-3.5 text-center">
+          <span class="text-[11px] font-bold text-slate-400">إعلان مدمج داخل المحتوى — AdSense In-Article</span>
+        </div>
+
+        <div id="modalBody" class="space-y-4 text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-loose">
+          <!-- نص المقال الكامل -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة عرض السياسات القانونية (سياسة الخصوصية / الشروط) -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in">
+    <div class="bg-white dark:bg-slateDark-850 w-full max-w-2xl max-h-[85vh] rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="legalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">سياسة الخصوصية</h3>
+        <button onclick="closeLegalModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slateDark-900 text-slate-600 dark:text-slate-300">
+          ✕
+        </button>
+      </div>
+      <div id="legalContent" class="p-6 overflow-y-auto text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-3">
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق (Toast Notification) بديل لـ alert() -->
+  <div id="toastNotification" class="fixed bottom-5 left-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 text-xs sm:text-sm font-bold animate-fade-in">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-400"></span>
+    <span id="toastMessage">تمت العملية بنجاح</span>
+  </div>
+
+  <!-- =========================================================
+       المنطق التفاعلي والبيانات (JavaScript)
+       ========================================================= -->
+  <script>
+    // 1. قاعدة بيانات المقالات التقنية والمفيدة
+    const articlesData = [
+      {
+        id: 1,
+        title: "كيف تختار الهاتف الذكي الأنسب لاحتياجاتك وميزانيتك في 2026؟",
+        category: "هواتف ذكية",
+        readTime: "5 دقائق قراءة",
+        date: "26 نوفمبر 2026",
+        author: "أحمد المنصور",
+        gradient: "from-cyan-500 to-blue-600",
+        excerpt: "دليل عملي يوضح لك أهم المواصفات التي تستحق الدفع مقابلها مثل نوع المعالج والشاشة، والمواصفات التسويقية التي يمكنك تجاهلها.",
+        content: [
+          "عند شراء هاتف ذكي جديد، يقع الكثيرون في فخ الأرقام التسويقية الكبيرة مثل دقة الكاميرا بالميجابكسل دون النظر إلى حجم المستشعر أو معالجة الصور.",
+          "أولًا: المعالج والذاكرة العشوائية (RAM). إذا كنت تستخدم هاتفك للتصفح والتطبيقات اليومية، فمعالج من الفئة المتوسطة الحديثة مع 8 جيجابايت من الذاكرة العشوائية يكفي لسنوات دون بطء.",
+          "ثانيًا: الشاشة والبطارية. احرص على اختيار شاشة من نوع AMOLED بمعدل تحديث 120 هرتز لراحة العين وسلاسة التصفح، مع بطارية لا تقل عن 5000 مللي أمبير وشحن سريع.",
+          "نصيحة للتوفير: غالبًا ما تقدم هواتف الفئة العليا للعام الماضي قيمة أفضل مقابل السعر مقارنة بالهواتف المتوسطة الحديثة."
+        ]
+      },
+      {
+        id: 2,
+        title: "أفضل 7 أدوات ذكاء اصطناعي مجانية تضاعف إنتاجيتك اليومية",
+        category: "ذكاء اصطناعي",
+        readTime: "6 دقائق قراءة",
+        date: "24 نوفمبر 2026",
+        author: "سارة العبدالله",
+        gradient: "from-indigo-500 to-purple-600",
+        excerpt: "تعرّف على أدوات عملية تساعدك في تلخيص المستندات الطويلة، تنظيم المهام، وتحسين الكتابة الاحترافية بسرعة فائقة.",
+        content: [
+          "لم يعد الذكاء الاصطناعي مجرد تقنية للمبرمجين، بل أصبح مساعدًا شخصيًا متاحًا للجميع لتوفير ساعات من العمل الروتيني.",
+          "1. أدوات تلخيص الأبحاث والملفات: تتيح لك رفع ملفات PDF طويلة واستخراج أهم النقاط والنتائج في ثوانٍ معدودة.",
+          "2. مساعدو الكتابة والتحرير: يساعدونك في صياغة رسائل البريد الإلكتروني، تدقيق النصوص العربية والإنجليزية، وتوليد أفكار للمحتوى.",
+          "3. أدوات تحويل الصوت إلى نص: مثالية لتفريغ الاجتماعات والمحاضرات بدقة عالية تدعم اللهجات واللغة العربية الفصحى."
+        ]
+      },
+      {
+        id: 3,
+        title: "خطوات أساسية لحماية حساباتك الشخصية من الاختراق والتصيد",
+        category: "شروحات ونصائح",
+        readTime: "4 دقائق قراءة",
+        date: "21 نوفمبر 2026",
+        author: "كريم حسن",
+        gradient: "from-emerald-500 to-teal-600",
+        excerpt: "إجراءات بسيطة لا تستغرق أكثر من 10 دقائق لكنها ترفع أمان بريدك الإلكتروني وحساباتك البنكية والاجتماعية بشكل كبير.",
+        content: [
+          "مع تزايد محاولات التصيد الإلكتروني، لم تعد كلمة المرور التقليدية وحدها كافية لحماية بياناتك الحساسة.",
+          "فعّل المصادقة الثنائية (2FA) فورًا: استخدم تطبيقات المصادقة بدلًا من الرسائل النصية SMS كلما أمكن ذلك لمنع اعتراض الرموز.",
+          "استخدم مدير كلمات مرور موثوقًا: يتيح لك إنشاء كلمات مرور معقدة ومختلفة لكل موقع دون الحاجة لحفظها جميعًا.",
+          "تحقق دائمًا من رابط الصفحة قبل إدخال بياناتك، ولا تضغط على روابط الجوائز أو التحديثات الوهمية الواردة عبر الرسائل."
+        ]
+      },
+      {
+        id: 4,
+        title: "ما هي الحوسبة السحابية؟ شرح مبسط لأهم تقنيات العصر الحديث",
+        category: "تقنية",
+        readTime: "5 دقائق قراءة",
+        date: "18 نوفمبر 2026",
+        author: "كريم حسن",
+        gradient: "from-sky-500 to-blue-700",
+        excerpt: "كيف تعمل الخدمات السحابية التي نستخدمها يوميًا لحفظ الصور وتشغيل التطبيقات، ولماذا تعتمد عليها كبرى الشركات؟",
+        content: [
+          "ببساطة شديدة، الحوسبة السحابية تعني استخدام خوادم وأجهزة كمبيوتر فائقة القدرة عبر الإنترنت بدلًا من الاعتماد على القرص الصلب في جهازك الشخصي.",
+          "عندما تحفظ صورك على Google Drive أو تشاهد فيلمًا عبر منصة بث، فأنت تستخدم الحوسبة السحابية فعليًا.",
+          "تتميز هذه التقنية بالمرونة العالية، إمكانية الوصول لملفاتك من أي مكان في العالم، والنسخ الاحتياطي التلقائي الذي يحمي بياناتك عند تلف جهازك."
+        ]
+      },
+      {
+        id: 5,
+        title: "كيف تسرّع حاسوبك البطيء دون الحاجة لشراء جهاز جديد؟",
+        category: "شروحات ونصائح",
+        readTime: "4 دقائق قراءة",
+        date: "15 نوفمبر 2026",
+        author: "أحمد المنصور",
+        gradient: "from-amber-500 to-orange-600",
+        excerpt: "حلول برمجية وعملية تعيد الحيوية لحاسوبك الذي يعمل بنظام ويندوز وتقلل وقت إقلاعه إلى بضع ثوانٍ.",
+        content: [
+          "قبل التفكير في استبدال حاسوبك المحمول، جرب تطبيق هذه الخطوات التي تحل 80% من مشاكل البطء الشائعة.",
+          "أولًا: أوقف برامج بدء التشغيل غير الضرورية من خلال مدير المهام (Task Manager)، فالكثير من التطبيقات تعمل في الخلفية وتستهلك الذاكرة.",
+          "ثانيًا: تأكد من وجود مساحة فارغة لا تقل عن 15% في قرص النظام (C) حتى يتمكن نظام التشغيل من إدارة الملفات المؤقتة بكفاءة.",
+          "ثالثًا: إذا كان جهازك لا يزال يستخدم قرصًا صلبًا تقليديًا HDD، فإن الترقية إلى قرص SSD ستضاعف سرعته بمقدار 5 أضعاف على الأقل."
+        ]
+      },
+      {
+        id: 6,
+        title: "مستقبل البطاريات الصلبة (Solid-State): ثورة قادمة للهواتف والسيارات",
+        category: "تقنية",
+        readTime: "6 دقائق قراءة",
+        date: "12 نوفمبر 2026",
+        author: "سارة العبدالله",
+        gradient: "from-blue-600 to-indigo-700",
+        excerpt: "لماذا يتسابق عمالقة التكنولوجيا لتطوير البطاريات الصلبة، وكيف ستغير عمر شحن أجهزتنا الذكية في السنوات القادمة؟",
+        content: [
+          "تعتمد بطاريات الليثيوم أيون الحالية على سائل كيميائي لنقل الطاقة، وهو ما يحد من سعتها ويجعلها عرضة لارتفاع الحرارة.",
+          "تستبدل البطاريات الصلبة هذا السائل بمادة صلبة أكثر أمانًا وكثافة في تخزين الطاقة، مما يعني بطارية بنفس الحجم لكن بسعة أكبر بنسبة تصل إلى 40%.",
+          "إلى جانب العمر الأطول، تتيح هذه التقنية شحن الأجهزة بالكامل خلال دقائق معدودة مع تقليل تدهور البطارية بمرور السنوات."
+        ]
+      }
+    ];
+
+    // 2. قاعدة بيانات أجدد الأخبار التقنية
+    const newsData = [
+      {
+        id: 101,
+        title: "إطلاق جيل جديد من معالجات الهواتف الذكية بدقة تصنيع 2 نانومتر",
+        category: "هواتف وأجهزة",
+        date: "منذ ساعتين",
+        isBreaking: true,
+        summary: "كشفت شركات تصنيع الرقائق عن معمارية جديدة توفر قفزة ملحوظة في الأداء الرسومي وتقليل استهلاك الطاقة أثناء تشغيل نماذج الذكاء الاصطناعي محليًا.",
+        details: "أعلنت كبرى شركات تصنيع أشباه الموصلات عن بدء الإنتاج التجاري لمعالجات بدقة تصنيع 2 نانومتر. وتتيح هذه التقنية دمج مليارات الترانزستورات الإضافية في مساحة أصغر، مما ينعكس مباشرة على طول عمر البطارية وسرعة معالجة المهام المعقدة دون ارتفاع حرارة الهاتف."
+      },
+      {
+        id: 102,
+        title: "تحديث رئيسي لمتصفحات الويب يضيف ميزة الحماية التلقائية من تتبع الإعلانات",
+        category: "أمن رقمي",
+        date: "منذ 5 ساعات",
+        isBreaking: true,
+        summary: "تحديث أمني جديد يمنع المواقع المشبوهة من جمع بصمة المتصفح ويعزز خصوصية المستخدمين أثناء التصفح اليومي.",
+        details: "طرحت فرق تطوير المتصفحات العالمية تحديثًا جديدًا يركز على الخصوصية، حيث يقوم بحظر ملفات التتبع العابرة للمواقع تلقائيًا وينبه المستخدم فور اكتشاف أي محاولة لتنزيل ملفات غير موثوقة."
+      },
+      {
+        id: 103,
+        title: "نماذج الذكاء الاصطناعي الصوتية تدعم الترجمة الفورية للهجات العربية",
+        category: "ذكاء اصطناعي",
+        date: "أمس",
+        isBreaking: false,
+        summary: "تحسن كبير في دقة فهم اللهجات العربية المختلفة في تطبيقات المساعدات الذكية والترجمة الفورية للمكالمات.",
+        details: "أظهرت الاختبارات الحديثة تطورًا لافتًا في قدرة النماذج اللغوية والصوتية على فهم اللهجات الخليجية والمصرية والشامية والمغاربية وتحويلها إلى نصوص دقيقة أو ترجمتها فوريًا."
+      },
+      {
+        id: 104,
+        title: "نمو قياسي في اعتماد الطاقة النظيفة لتشغيل مراكز البيانات السحابية",
+        category: "ذكاء اصطناعي",
+        date: "منذ يومين",
+        isBreaking: false,
+        summary: "شركات التكنولوجيا الكبرى تستثمر في محطات الطاقة الشمسية لتقليل البصمة الكربونية لخوادم الذكاء الاصطناعي.",
+        details: "مع التوسع الكبير في مراكز البيانات، وقعت شركات التكنولوجيا اتفاقيات طويلة الأمد للاعتماد على مصادر الطاقة المتجددة بنسبة تتجاوز 85% في منشآتها الجديدة."
+      }
+    ];
+
+    // حالة التطبيق الحالية
+    let currentView = 'home';
+    let selectedCategory = 'الكل';
+    let selectedNewsCategory = 'الكل';
+    let searchQuery = '';
+
+    // 3. تهيئة الصفحة عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      renderArticles();
+      renderNews();
+      updateThemeIcons();
+    });
+
+    // 4. التنقل بين الأقسام (الرئيسية، أجدد الأخبار، من نحن)
+    function navigateTo(viewName) {
+      currentView = viewName;
+      
+      // إخفاء جميع الأقسام وإظهار القسم المطلوب
+      ['home', 'news', 'about'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          el.classList.toggle('hidden', v !== viewName);
+        }
+      });
+
+      // تحديث تنسيق الأزرار النشطة
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === viewName;
+        if (btn.closest('#mobileMenu')) {
+          btn.className = isActive
+            ? 'nav-btn py-2.5 px-3 rounded-xl text-sm font-bold text-center bg-brand-500 text-slate-950'
+            : 'nav-btn py-2.5 px-3 rounded-xl text-sm font-bold text-center bg-slate-100 dark:bg-slateDark-850 text-slate-700 dark:text-slate-200';
+        } else {
+          btn.className = isActive
+            ? 'nav-btn px-5 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm flex items-center gap-2'
+            : 'nav-btn px-5 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. تبديل قائمة الهواتف
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuOpenIcon');
+      const closeIcon = document.getElementById('menuCloseIcon');
+      const isHidden = menu.classList.contains('hidden');
+      
+      menu.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    // 6. تبديل الوضع الليلي / النهاري
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      updateThemeIcons();
+    }
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+    }
+
+    // 7. تصفية المقالات وعرضها
+    function filterCategory(category) {
+      selectedCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === category;
+        btn.className = isSelected
+          ? 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-slate-950 shadow-sm transition-all'
+          : 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all';
+      });
+      renderArticles();
+    }
+
+    function handleSearch(value) {
+      searchQuery = value.trim().toLowerCase();
+      // مزامنة حقلي البحث (سطح المكتب والهاتف)
+      document.getElementById('desktopSearchInput').value = value;
+      document.getElementById('mobileSearchInput').value = value;
+      
+      if (currentView !== 'home' && currentView !== 'news') {
+        navigateTo('home');
+      }
+      renderArticles();
+      renderNews();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'الكل';
+      searchQuery = '';
+      document.getElementById('desktopSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      filterCategory('الكل');
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const noMsg = document.getElementById('noArticlesMsg');
+      
+      const filtered = articlesData.filter(article => {
+        const matchesCat = selectedCategory === 'الكل' || article.category === selectedCategory;
+        const matchesQuery = !searchQuery || 
+          article.title.toLowerCase().includes(searchQuery) || 
+          article.excerpt.toLowerCase().includes(searchQuery) ||
+          article.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noMsg.classList.remove('hidden');
+        return;
+      }
+
+      noMsg.classList.add('hidden');
+      grid.innerHTML = filtered.map(article => `
+        <article onclick="openArticleModal(${article.id})" class="group cursor-pointer rounded-3xl bg-white dark:bg-slateDark-850 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <!-- غلاف بصري للمقال -->
+          <div class="h-44 bg-gradient-to-br ${article.gradient} p-5 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-white/15 blur-xl"></div>
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-3 py-1 rounded-full bg-slate-950/35 backdrop-blur-md text-white text-xs font-bold">
+                ${article.category}
+              </span>
+              <span class="text-white/90 text-xs font-semibold bg-black/20 px-2.5 py-1 rounded-lg">
+                ${article.readTime}
+              </span>
+            </div>
+            <div class="relative z-10 text-white/90 text-xs font-medium">
+              ${article.date}
+            </div>
+          </div>
+
+          <!-- محتوى البطاقة -->
+          <div class="p-5 sm:p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-2 leading-snug">
+                ${article.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                ${article.excerpt}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                ${article.author}
+              </span>
+              <span class="text-xs font-extrabold text-brand-600 dark:text-brand-400 group-hover:translate-x-[-4px] transition-transform">
+                اقرأ المزيد ←
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 8. عرض وتصفية أجدد الأخبار
+    function filterNews(cat) {
+      selectedNewsCategory = cat;
+      document.querySelectorAll('.news-cat-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-news-cat') === cat;
+        btn.className = isSelected
+          ? 'news-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-slate-950 transition-all'
+          : 'news-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slateDark-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all';
+      });
+      renderNews();
+    }
+
+    function renderNews() {
+      const container = document.getElementById('newsContainer');
+      const filtered = newsData.filter(item => {
+        const matchesCat = selectedNewsCategory === 'الكل' || item.category === selectedNewsCategory;
+        const matchesQuery = !searchQuery || 
+          item.title.toLowerCase().includes(searchQuery) || 
+          item.summary.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="md:col-span-2 rounded-2xl bg-white dark:bg-slateDark-850 p-8 text-center border border-slate-200 dark:border-slate-800">
+            <p class="font-bold text-slate-700 dark:text-slate-200">لا توجد أخبار مطابقة لبحثك الحالي.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(news => `
+        <div onclick="openNewsModal(${news.id})" class="cursor-pointer group rounded-3xl bg-white dark:bg-slateDark-850 p-6 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/60 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${news.isBreaking ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-400">عاجل / جديد</span>' : ''}
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-600 dark:text-brand-400">${news.category}</span>
+              </div>
+              <span class="text-xs text-slate-400">${news.date}</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors leading-snug">
+              ${news.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              ${news.summary}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-brand-600 dark:text-brand-400">
+            <span>قراءة تفاصيل الخبر</span>
+            <span>←</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 9. نافذة القراءة للمقالات والأخبار
+    function openArticleModal(id) {
+      const article = articlesData.find(a => a.id === id);
+      if (!article) return;
+
+      document.getElementById('modalCategory').textContent = article.category;
+      document.getElementById('modalReadTime').textContent = article.readTime;
+      document.getElementById('modalTitle').textContent = article.title;
+      document.getElementById('modalAuthor').textContent = `بقلم: ${article.author}`;
+      document.getElementById('modalDate').textContent = article.date;
+      document.getElementById('modalBody').innerHTML = article.content.map(p => `<p>${p}</p>`).join('');
+
+      const modal = document.getElementById('readerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openNewsModal(id) {
+      const item = newsData.find(n => n.id === id);
+      if (!item) return;
+
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalReadTime').textContent = 'خبر سريع';
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalAuthor').textContent = 'قسم الأخبار - كل ماتود معرفته';
+      document.getElementById('modalDate').textContent = item.date;
+      document.getElementById('modalBody').innerHTML = `
+        <p class="font-bold text-slate-900 dark:text-white">${item.summary}</p>
+        <p>${item.details}</p>
+      `;
+
+      const modal = document.getElementById('readerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReaderModal() {
+      const modal = document.getElementById('readerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // نسخ الرابط بأمان دون أخطاء iFrame
+    function copyArticleLink() {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('تم نسخ رابط الصفحة لمشاركته');
+    }
+
+    // 10. نافذة السياسات القانونية (مهمة للقبول في برامج الإعلانات)
+    function openLegalModal(type) {
+      const titleEl = document.getElementById('legalTitle');
+      const contentEl = document.getElementById('legalContent');
+
+      if (type === 'privacy') {
+        titleEl.textContent = 'سياسة الخصوصية - كل ماتود معرفته';
+        contentEl.innerHTML = `
+          <p>نحن في موقع <strong>كل ماتود معرفته</strong> نحترم خصوصية زوارنا ونلتزم بحماية بياناتهم الشخصية.</p>
+          <p><strong>ملفات تعريف الارتباط (Cookies):</strong> يستخدم الموقع ملفات تعريف الارتباط لتحسين تجربة التصفح وتحليل الزيارات، كما قد تستخدم شبكات الإعلان مثل Google AdSense ملفات تعريف الارتباط لعرض إعلانات ملائمة لاهتمامات الزائر.</p>
+          <p><strong>حماية البيانات:</strong> لا نقوم ببيع أو مشاركة بريدك الإلكتروني عند الاشتراك في النشرة البريدية مع أي جهة خارجية.</p>
+        `;
+      } else if (type === 'terms') {
+        titleEl.textContent = 'شروط الاستخدام';
+        contentEl.innerHTML = `
+          <p>باستخدامك لموقع <strong>كل ماتود معرفته</strong>، فإنك توافق على الالتزام بشروط الاستخدام الموضحة هنا.</p>
+          <p>جميع المقالات والشروحات المنشورة هي لأغراض تعليمية ومعلوماتية، ويُسمح بالاقتباس منها بشرط ذكر المصدر ورابط الموقع.</p>
+        `;
+      } else {
+        titleEl.textContent = 'إخلاء مسؤولية الإعلانات والتسويق بالعمولة';
+        contentEl.innerHTML = `
+          <p>لضمان استمرار تقديم المحتوى المجاني عالي الجودة، يعتمد موقع <strong>كل ماتود معرفته</strong> على الإعلانات التلقائية وبعض روابط التسويق بالعمولة.</p>
+          <p>عند شرائك لأي منتج عبر روابط الترشيحات المختارة، قد يحصل الموقع على عمولة بسيطة دون أي تكلفة إضافية عليك، وتظل مراجعاتنا مستقلة ومبنية على التجربة الحقيقية.</p>
+        `;
+      }
+
+      const modal = document.getElementById('legalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 11. معالجة النماذج والإشعارات
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      document.getElementById('newsletterEmail').value = '';
+      showToast('شكرًا لاشتراكك! ستصلك نشرتنا التقنية الأسبوعية قريبًا.');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('تم إرسال رسالتك إلى فريق كل ماتود معرفته بنجاح.');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    // إغلاق النوافذ المنبثقة عند الضغط خارج الصندوق
+    window.addEventListener('click', (e) => {
+      const readerModal = document.getElementById('readerModal');
+      const legalModal = document.getElementById('legalModal');
+      if (e.target === readerModal) closeReaderModal();
+      if (e.target === legalModal) closeLegalModal();
+    });
+  </script>
+</body>
+</html>
